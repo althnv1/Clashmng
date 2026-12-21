@@ -29,6 +29,9 @@
 - [Вкладки панели](#вкладки-панели)
 - [Если что-то пошло не так](#если-что-то-пошло-не-так)
 - [Удаление](#удаление)
+  - [Удалить начисто](#удалить-начисто)
+  - [Удалить только программу](#удалить-только-программу)
+  - [Удаление без GitHub](#удаление-без-github)
 - [Для опытных](#для-опытных)
 - [Лицензия и ответственность](#лицензия-и-ответственность)
 
@@ -270,32 +273,53 @@ opkg update; opkg install wget-ssl
 
 ## Удаление
 
-Программу удалить, настройки оставить:
+### Удалить начисто
 
-```sh
-wget -O /tmp/install.sh https://github.com/althnv1/Clashmng/releases/latest/download/install.sh && sh /tmp/install.sh remove
-```
-
-Удалить вместе с настройками, подписками и ядром:
+Одна команда для OpenWrt 24.10 и 25.12. Она стирает всё: программу, ядро mihomo, настройки, подписки и ключи.
+Вернуть их будет нельзя.
 
 ```sh
 wget -O /tmp/install.sh https://github.com/althnv1/Clashmng/releases/latest/download/install.sh && sh /tmp/install.sh remove --purge
 ```
 
-Эти команды одинаковы для 24.10 и 25.12. Если GitHub не открывается, удалите программу менеджером пакетов,
-настройки останутся в `/opt/clashmgr`.
+Сеть и DNS вернутся в обычное состояние. На роутере останутся только модули OpenWrt (`kmod-nft-tproxy`, `kmod-tun`,
+`ca-bundle`): они не мешают, и ими могут пользоваться другие программы.
 
-Для OpenWrt 25.12:
+### Удалить только программу
 
-```sh
-apk del clashmgr
-```
-
-Для OpenWrt 24.10:
+Ядро и настройки останутся, и при повторной установке всё заработает как раньше:
 
 ```sh
-opkg remove clashmgr
+wget -O /tmp/install.sh https://github.com/althnv1/Clashmng/releases/latest/download/install.sh && sh /tmp/install.sh remove
 ```
+
+Ядро занимает около 40 МБ. Удалить и его, но сохранить настройки:
+
+```sh
+rm -f /opt/clashmgr/bin/mihomo
+```
+
+### Удаление без GitHub
+
+1. Удалите программу.
+
+   Для OpenWrt 25.12:
+
+   ```sh
+   apk del clashmgr
+   ```
+
+   Для OpenWrt 24.10:
+
+   ```sh
+   opkg remove clashmgr
+   ```
+
+2. Чтобы удалить всё начисто, сотрите папку с ядром и настройками:
+
+   ```sh
+   rm -rf /opt/clashmgr
+   ```
 
 ## Для опытных
 
@@ -307,8 +331,8 @@ opkg remove clashmgr
 | `sh /tmp/install.sh` | Ставит или обновляет до последней версии |
 | `sh /tmp/install.sh v0.8.1` | Ставит указанную версию |
 | `sh /tmp/install.sh --file ПАКЕТ` | Ставит скачанный пакет |
-| `sh /tmp/install.sh remove` | Удаляет программу |
-| `sh /tmp/install.sh remove --purge` | Удаляет вместе с настройками и ядром |
+| `sh /tmp/install.sh remove` | Удаляет программу, ядро и настройки остаются |
+| `sh /tmp/install.sh remove --purge` | Удаляет всё: программу, ядро и настройки |
 
 </details>
 
