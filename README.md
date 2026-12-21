@@ -273,16 +273,19 @@ opkg update; opkg install wget-ssl
 
 ## Удаление
 
+Каждая команда сначала останавливает службу: так сеть и DNS возвращаются в обычное состояние.
+Копируйте строку целиком.
+
 ### Удалить начисто
 
 Одна команда для OpenWrt 24.10 и 25.12. Она стирает всё: программу, ядро mihomo, настройки, подписки и ключи.
 Вернуть их будет нельзя.
 
 ```sh
-wget -O /tmp/install.sh https://github.com/althnv1/Clashmng/releases/latest/download/install.sh && sh /tmp/install.sh remove --purge
+wget -O /tmp/install.sh https://github.com/althnv1/Clashmng/releases/latest/download/install.sh && (/etc/init.d/clashmgr stop; sh /tmp/install.sh remove --purge)
 ```
 
-Сеть и DNS вернутся в обычное состояние. На роутере останутся только модули OpenWrt (`kmod-nft-tproxy`, `kmod-tun`,
+На роутере останутся только модули OpenWrt (`kmod-nft-tproxy`, `kmod-tun`,
 `ca-bundle`): они не мешают, и ими могут пользоваться другие программы.
 
 ### Удалить только программу
@@ -290,36 +293,28 @@ wget -O /tmp/install.sh https://github.com/althnv1/Clashmng/releases/latest/down
 Ядро и настройки останутся, и при повторной установке всё заработает как раньше:
 
 ```sh
-wget -O /tmp/install.sh https://github.com/althnv1/Clashmng/releases/latest/download/install.sh && sh /tmp/install.sh remove
+wget -O /tmp/install.sh https://github.com/althnv1/Clashmng/releases/latest/download/install.sh && (/etc/init.d/clashmgr stop; sh /tmp/install.sh remove)
 ```
 
-Ядро занимает около 40 МБ. Удалить и его, но сохранить настройки:
+Ядро занимает около 40 МБ. Когда программа уже удалена, можно удалить и его, а настройки сохранить:
 
 ```sh
-rm -f /opt/clashmgr/bin/mihomo
+/etc/init.d/clashmgr stop 2>/dev/null; rm -f /opt/clashmgr/bin/mihomo
 ```
 
 ### Удаление без GitHub
 
-1. Удалите программу.
+Стереть всё начисто в OpenWrt 25.12:
 
-   Для OpenWrt 25.12:
+```sh
+/etc/init.d/clashmgr stop; apk del clashmgr; rm -rf /opt/clashmgr
+```
 
-   ```sh
-   apk del clashmgr
-   ```
+Стереть всё начисто в OpenWrt 24.10:
 
-   Для OpenWrt 24.10:
-
-   ```sh
-   opkg remove clashmgr
-   ```
-
-2. Чтобы удалить всё начисто, сотрите папку с ядром и настройками:
-
-   ```sh
-   rm -rf /opt/clashmgr
-   ```
+```sh
+/etc/init.d/clashmgr stop; opkg remove clashmgr; rm -rf /opt/clashmgr
+```
 
 ## Для опытных
 
