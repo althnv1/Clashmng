@@ -80,17 +80,17 @@ ssh root@192.168.1.1
 **OpenWrt 25.12**
 
 ```sh
-apk update; apk add ca-bundle libustream-mbedtls; wget -O /tmp/install.sh https://github.com/althnv1/Clashmng/releases/latest/download/install.sh && sh /tmp/install.sh
+apk update; apk add ca-bundle wget-ssl; wget -O /tmp/install.sh https://github.com/althnv1/Clashmng/releases/latest/download/install.sh && sh /tmp/install.sh
 ```
 
 **OpenWrt 24.10**
 
 ```sh
-opkg update; opkg install ca-bundle libustream-mbedtls; wget -O /tmp/install.sh https://github.com/althnv1/Clashmng/releases/latest/download/install.sh && sh /tmp/install.sh
+opkg update; opkg install ca-bundle wget-ssl; wget -O /tmp/install.sh https://github.com/althnv1/Clashmng/releases/latest/download/install.sh && sh /tmp/install.sh
 ```
 
-Начало строки обновляет список пакетов и ставит всё нужное для скачивания по HTTPS. В официальных прошивках это
-уже есть, поэтому сообщение об ошибке в этой части не страшно, если установка пошла дальше.
+Начало строки обновляет список пакетов и ставит `wget-ssl` — полную версию программы для скачивания: встроенная в OpenWrt
+не всегда может подключиться к GitHub. Она займёт несколько мегабайт памяти роутера.
 
 Дальше скрипт сам подберёт пакет под процессор, сверит контрольную сумму, поставит нужные модули и покажет адрес панели.
 
@@ -260,20 +260,9 @@ opkg update; opkg install ca-bundle libustream-mbedtls; wget -O /tmp/install.sh 
 /opt/clashmgr/bin/clashmgr setpass НОВЫЙ_ПАРОЛЬ
 ```
 
-**Скрипт установки не скачивается.** Поставьте полную версию `wget` и повторите команду установки.
-Займёт несколько мегабайт памяти роутера.
-
-Для OpenWrt 25.12:
-
-```sh
-apk update; apk add wget-ssl
-```
-
-Для OpenWrt 24.10:
-
-```sh
-opkg update; opkg install wget-ssl
-```
+**Скрипт установки не скачивается.** Проверьте, что скопировали строку целиком, вместе с началом про `wget-ssl`, и что она для вашей
+версии OpenWrt. Если не помогло, GitHub с роутера недоступен: установите с компьютера, как описано в разделе
+[«Если GitHub не открывается»](#если-github-не-открывается).
 
 **Сайт не открывается.** Посмотрите на вкладке «Соединения», через какую группу он идёт, и попробуйте другой сервер.
 Не помогло — загляните в «Журнал».
@@ -292,8 +281,8 @@ opkg update; opkg install wget-ssl
 wget -O /tmp/install.sh https://github.com/althnv1/Clashmng/releases/latest/download/install.sh && (/etc/init.d/clashmgr stop; sh /tmp/install.sh remove --purge)
 ```
 
-На роутере останутся только модули OpenWrt (`kmod-nft-tproxy`, `kmod-tun`,
-`ca-bundle`): они не мешают, и ими могут пользоваться другие программы.
+На роутере останутся только пакеты OpenWrt (`kmod-nft-tproxy`, `kmod-tun`,
+`ca-bundle`, `wget-ssl`): они не мешают, и ими могут пользоваться другие программы.
 
 ### Удалить только программу
 
