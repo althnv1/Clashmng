@@ -410,3 +410,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+==============================================================================
+Prizrak-Core — https://github.com/legiz-ru/Prizrak-Core
+==============================================================================
+
+Автор — legiz-ru, основа — mihomo (https://github.com/MetaCubeX/mihomo). Лицензия GPL-3.0, её текст
+и исходный код лежат по адресу проекта. В пакеты Clash Manager не входит: если пользователь выбирает
+это ядро, панель скачивает выпуск автора с GitHub, проверяет контрольную сумму и ставит без изменений
+как отдельную программу.
